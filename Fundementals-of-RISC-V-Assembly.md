@@ -18,11 +18,46 @@ main: # Make a label to say where our program should start from
   li a7, 93  # Again we need to indicate what system call we are making and this time we are calling exit(93)
   ecall 
 ```
-## Overview
 
-Registers, Instructions, Labels, Directives, System Call, Address
+## Registers
+
+Registers are the variables of assembly. However, unlike in high level languages we have a limited number (32) of registers. Registers end up being used to store information that will be needed some; long lasting values generally are stored in RAM. 
+
+In RISC-V, we can only directly manipulate registers. If you want to modify something in RAM you must load it into a register, modify it, and write the value back to RAM.
+
+There are two ways to refer to each registers: its proper name `x0`, `x1`, ..., `x31` and its ABI name `zero`, `ra`, ..., `t6`. The ABI names refer to things like "return address" and "temporary 6". Checkout TODO for more about calling convention and register name. The only special register is x0/zero which always has the value 0 and ignores being written to.
+
+## Instructions
+
+All code in that is executed in a RISC-V processor comes in the form of instructions. Things like adding/multiplying two numbers, loading a value from RAM into a register, and issuing a system call are instructions. There is no fundamental concept of a function, loop or if statement; all of those concepts are made using instructions. 
+
+For example, the following executes the `addi` instruction 10 times.
+
+```
+  li t0, 10         # t0 = 10
+  li t1, 0          # t1 = 0
+loop:
+  addi t1, t1, 1    # add t1 += 1
+  bne t0, t1, loop  # Branch to the loop label if t0 == t1 
+```
+
+A [full list](Supported-Instructions) of instructions support by RARS is available.
+
+### Immediates and Labels
+
+Nearly every instruction involves a register, but some also use a number or label. This is often referred to as an immediate. Immediates are stored as part of the instruction in the form of a number. When assembly the program the label's address - the instruction's address is used as the immediate.  
+
+The use of labels like `loop` in the small program above is not strictly necessary. You could write the instructions directly doing that, but it would be very time consuming to write. Note: RARS doesn't actually support hardcoding offset immediates, but it would work in GCC.
+
+### Psuedo-Instructions
+
+RISC-V is a RISC instruction set TODO LINK, and tehrefore tries to minimize instructions. So there isn't an instruction dedicated to loading a value into a register or moving a value from a register to another. However, many instructions that might be nice to have can be made using other instructions. We call these instructions that aren't in the instruction set, but can be directly replace with real instructions psuedo-instructions.
+
+For example, `li t0, 10` can be translated into `addi t0, zero, 10`.
 
 ## Assembler Directives 
+
+Assembler directives are a way of telling the assembler what to put in the executable besides instructions. It allows you to setup memory for when your program starts running. All directives start with a `.` like `.data` or `.macro`.   
 
 I'll explain the most common ones, but a full list of the directives is available [here](Assembler-Directives).
 
@@ -77,15 +112,10 @@ Finally the last way setup memory is to allocate space, but only fill it with ze
 .extern LABEL, 90 # allocates 90 bytes that can be referenced by LABEL
 ``` 
  
-## Instructions
-
-### Psuedo-Instructions
-
-### Immediates and Labels
 
 ## System Calls and Calling Convention
 
-## Registers 
+
 
 
 
