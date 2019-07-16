@@ -1,23 +1,4 @@
-The [first tutorial](Creating-Hello-World) doesn't explain enough of the core concepts to move on to more complicated programs. This page will dig deeper into how the hello world program works.
-
-```
-.data # Tell the assembler we are defining data not code
-str:  # Label this position in memory so it can be referred to in our code 
-  .string "Hello World!\n" # Copy the string "Hello World!\n" into memory 
-
-.text # Tell the assembler that we are writing code (text) now 
-main: # Make a label to say where our program should start from
-
-  li a0, 1   # li means to Load Immediate and we want to load the value 1 into register a0
-  la a1, str # la is similar to li, but works for loading addresses
-  li a2, 13  # like the first line, but with 13. This is the final argument to the system call
-  li a7, 64  # a7 is what determines which system call we are calling and we what to call write (64)
-  ecall      # actually issue the call
-
-  li a0, 0   # The exit code we will be returning is 0
-  li a7, 93  # Again we need to indicate what system call we are making and this time we are calling exit(93)
-  ecall 
-```
+The [first tutorial](Creating-Hello-World) doesn't explain enough of the core concepts to move on to more complicated programs. This page will dig deeper into RISC-V to explain the fundamentals you need to know before you could write your own the hello world program.
 
 ## Registers
 
@@ -25,7 +6,7 @@ Registers are the variables of assembly. However, unlike in high level languages
 
 In RISC-V, we can only directly manipulate registers. If you want to modify something in RAM you must load it into a register, modify it, and write the value back to RAM.
 
-There are two ways to refer to each registers: its proper name `x0`, `x1`, ..., `x31` and its ABI name `zero`, `ra`, ..., `t6`. The ABI names refer to things like "return address" and "temporary 6". Checkout TODO for more about calling convention and register name. The only special register is x0/zero which always has the value 0 and ignores being written to.
+There are two ways to refer to each registers: its proper name `x0`, `x1`, ..., `x31` and its [ABI](https://en.wikipedia.org/wiki/Application_binary_interface) name `zero`, `ra`, ..., `t6`. The ABI names refer to things like "return address" and "temporary 6". For more information about that checkout the [calling convention page](Calling-Convention) The only special register is x0/zero which always has the value 0 and ignores being written to.
 
 ## Instructions
 
@@ -51,7 +32,7 @@ The use of labels like `loop` in the small program above is not strictly necessa
 
 ### Psuedo-Instructions
 
-RISC-V is a RISC instruction set TODO LINK, and tehrefore tries to minimize instructions. So there isn't an instruction dedicated to loading a value into a register or moving a value from a register to another. However, many instructions that might be nice to have can be made using other instructions. We call these instructions that aren't in the instruction set, but can be directly replace with real instructions psuedo-instructions.
+RISC-V is a [RISC](https://en.wikipedia.org/wiki/Reduced_instruction_set_computer) instruction set, and tehrefore tries to minimize instructions. So there isn't an instruction dedicated to loading a value into a register or moving a value from a register to another. However, many instructions that might be nice to have can be made using other instructions. We call these instructions that aren't in the instruction set, but can be directly replace with real instructions psuedo-instructions.
 
 For example, `li t0, 10` can be translated into `addi t0, zero, 10`.
 
@@ -67,7 +48,7 @@ Easily the most important directives are `.text` and `.data`; these tell the ass
 
 Ultimately code and data become bytes before a program starts so we need to tell the assembler in what section to put code. Both directives can also be used to tell the assembler exactly where to put data/code in the section. This can be done by appending an address after the directive like `.text 0x400010`, but this is generally not necessary.  
 
-There are also subtle differences between the `.data` and `.text` sections that can be disabled in RARS by enabling self modifying code. More about that can be found at TODO. 
+There are also subtle differences between the `.data` and `.text` sections that can be disabled in RARS by enabling self modifying code. More about that can be found in [a later explanation](Sections-and-Permissions).
 
 ### Initializing data
 
@@ -111,11 +92,6 @@ Finally the last way setup memory is to allocate space, but only fill it with ze
 ```
 .extern LABEL, 90 # allocates 90 bytes that can be referenced by LABEL
 ``` 
- 
-
-## System Calls and Calling Convention
-
-
 
 
 
