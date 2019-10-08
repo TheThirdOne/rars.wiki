@@ -2,12 +2,20 @@ RARS can be somewhat confusing from the command line, so this page will be used 
 
 ## Common commands and their use
 
-The most important command to remember is `java -jar rars.jar h`. This will display all of the options that are available and the general format they should be used in. Output from it can be found at the bottom of this page.
+|Command|Usage|
+|-------|-----|
+|`h`|Display the help text|
+|`<file1> <file2> <file3> ...`| Assembles and simulates the files |
+|`<file1> pa Some program arguments`| Simulates <file> with `argc` and `argv` passed to main|
+|`a <file>`| Only assembles the program |
+|`a dump .text <format> <dumpfile> <file>` | Assembles `<file>` and dumps the .text section into `<dumpfile>`|
 
-*TODO: add more examples*
+Note on interpreting the table: *Command* should be preceded by `java -jar rars.jar ` and `<filename>` should be replaced with paths to files.
 
 
 ## Breakdown of the options and how to use them
+
+The following is a breakdown of the three categories of options that RARS supports.
 
 Several of the options correspond to setting that can be used from the GUI. These include:
   - `ascii` : display memory or register contents interpreted as ASCII codes.
@@ -37,9 +45,9 @@ A few options are specific to the command line and change how the program is run
   - `nc`: no not display copyright notice 
   - `se<n>`: terminate RARS with integer exit code <n> if a simulation (run) error occurs.
 
-Of those `ae<n>`,`me`,`nc`, and `se<n>` are only really useful if you are using it in an automated setti##ng. 
+Of those `ae<n>`,`me`,`nc`, and `se<n>` are only really useful if you are using it in an automated setting. 
 
-## Full help text
+## Full help text from `h` option
 ```
 Usage:  Rars  [options] filename [additional filenames]
   Valid options (not case sensitive, separate by spaces) are:
