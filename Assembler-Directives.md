@@ -16,6 +16,7 @@ The currently supported directives are:
 |.half|Store the listed value(s) as 16 bit halfwords on halfword boundary|
 |.include|Insert the contents of the specified file.  Put filename in quotes.|
 |.macro|Begin macro definition.  See .end_macro|
+|.section|Allows specifying sections without .text or .data directives. Included for gcc comparability|
 |.space|Reserve the next specified number of bytes in Data segment|
 |.string|Alias for .asciz|
 |.text|Subsequent items (instructions) stored in Text segment at next available address|

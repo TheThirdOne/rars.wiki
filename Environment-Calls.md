@@ -25,7 +25,7 @@ All supported system calls are shown below.
 |Exit|10|Exits the program with code 0|N/A|N/A|
 |PrintChar|11|Prints an ascii character|a0 = character to print (only lowest byte is considered)|N/A|
 |ReadChar|12|Read a character from input console|N/A|a0 = the character|
-|GetCWD|17|Writes the path of the current working directgory into a buffer|a0 = the buffer to write into <br>a1 = the length of the buffer|a0 = -1 if the path is longer than the buffer|
+|GetCWD|17|Writes the path of the current working directory into a buffer|a0 = the buffer to write into <br>a1 = the length of the buffer|a0 = -1 if the path is longer than the buffer|
 |Time|30|Get the current time (milliseconds since 1 January 1970)|N/A|a0 = low order 32 bits<br>high order 32 bits|
 |MidiOut|31|Outputs simulated MIDI tone to sound card (does not wait for sound to end).|See MIDI note below|N/A|
 |Sleep|32|Set the current thread to sleep for a time (not precise)|a0 = time to sleep in milliseconds|N/A|
@@ -51,9 +51,6 @@ All supported system calls are shown below.
 |Write|64|Write to a filedescriptor from a buffer|a0 = the file descriptor<br>a1 = the buffer address<br>a2 = the length to write|a0 = the number of charcters written|
 |Exit2|93|Exits the program with a code|a0 = the number to exit with (ignored in the gui)|N/A|
 |Open|1024|Opens a file from a path <br>Only supported flags (a1) are read-only (0), write-only (1) and write-append (9). write-only flag creates file if it does not exist, so it is technically write-create.  write-append will start writing at end of existing file.|a0 = Null terminated string for the path <br>a1 = flags|a0 = the file decriptor or -1 if an error occurred|
-
-
-
 
 ### Using MIDI output
 These system services comes from MARS, and provide a means of producing sound.  MIDI output is
