@@ -10,7 +10,7 @@ Note: In Windows you don't use system calls directly; instead you call a functio
 
 If you want to issue a system call, first you look in the [supported system call list](Environment-Calls), find its system call number.
 
-That number will need to be saved into register `a7`/`x17`; the OS needs to know what you are trying to do. Then if the system call needs inputs those will be put in `a0`-`a6`. With that in place call when `ecall` is executed, the OS will execute the call and if there is output put it in `a0`.
+That number will need to be saved into register `a7`/`x17`; the OS needs to know what you are trying to do. Then if the system call needs inputs those will be put in `a0`-`a6`. With that in place, when `ecall` is executed, the OS will execute the call and if there is output put it in `a0`.
 
 ## Function calls
 
@@ -57,3 +57,11 @@ While registers can be used for pretty much anything, their is a standard on how
 The saver column is referring to who should save a register to memory when calling a function. If its Caller saved, then if you want to keep the register's value you need to save it before you call a function. And if its Callee saved then you need to save it before you overwrite it, when your function is being called. Some examples of proper calling convention will be shown in future tutorials.
 
 `zero`, `gp` and `tp` don't have a saver because they are intended to stay the same across function calls.
+
+## Using the stack
+
+The stack pointer provides a way for functions to store data while letting called functions use registers or to store extra data that can't fit in registers.
+
+The general idea is that functions can move the pointer to reserve space in memory to write and then when the function is ready to return move the pointer back where it started.
+
+More precisely, the register `x2` / `sp` represents a pointer to the last of the four. this means that `sw zero, 0(sp)` would not write over any data in the stack.
