@@ -26,7 +26,7 @@ All supported system calls are shown below.
 |PrintChar|11|Prints an ascii character|a0 = character to print (only lowest byte is considered)|N/A|
 |ReadChar|12|Read a character from input console|N/A|a0 = the character|
 |GetCWD|17|Writes the path of the current working directory into a buffer|a0 = the buffer to write into <br>a1 = the length of the buffer|a0 = -1 if the path is longer than the buffer|
-|Time|30|Get the current time (milliseconds since 1 January 1970)|N/A|a0 = low order 32 bits<br>high order 32 bits|
+|Time|30|Get the current time (milliseconds since 1 January 1970)|N/A|a0 = low order 32 bits<br>a0=high order 32 bits|
 |MidiOut|31|Outputs simulated MIDI tone to sound card (does not wait for sound to end).|See MIDI note below|N/A|
 |Sleep|32|Set the current thread to sleep for a time (not precise)|a0 = time to sleep in milliseconds|N/A|
 |MidiOutSync|33|Outputs simulated MIDI tone to sound card, then waits until the sound finishes playing.|See MIDI note below|N/A|
