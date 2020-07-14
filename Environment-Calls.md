@@ -1,6 +1,6 @@
 RARS currently supports system calls that MARS originally supported and system calls compatible with Linux tooling (gcc, [riscv-pk](https://github.com/riscv/riscv-pk), etc). Only a handful are compatible with other education simulators, but it is configurable so the call numbers can be changed with a simple config file.
 
-They can be called by loading the call number into `a7`, any other arguments into `a0`-`a6` and calling `ecall`. The following exits the program with the code 42.
+They can be called by loading the call number into `a7`, any other arguments into `a0`-`a6` and calling `ecall`. Currently when in 64 bit mode, only the lower 32 bits will be considered and outputs will be sign extended from 32 to 64 bits. The following exits the program with the code 42.
 
 ```assembly
 li a0, 42
