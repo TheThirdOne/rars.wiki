@@ -64,4 +64,4 @@ The stack pointer provides a way for functions to store data while letting calle
 
 The general idea is that functions can move the pointer to reserve space in memory to write and then when the function is ready to return move the pointer back where it started.
 
-More precisely, the register `x2` / `sp` represents a pointer to the last of the four. this means that `sw zero, 0(sp)` would not write over any data in the stack.
+More precisely, the register `x2` / `sp` represents an available pointer aligned to at least a word boundary (more in some situations); this means that `sw zero, 0(sp)` would not write over any data in the stack.
