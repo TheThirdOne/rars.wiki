@@ -15,16 +15,18 @@ All supported system calls are shown below.
 
 | Name | Call Number (a7) | Description | Inputs | Outputs |
 |------|------------------|-------------|--------|---------|
-|PrintInt|1|Prints an integer|a0 = integer to print|N/A|
-|PrintFloat|2|Prints an floating point number|fa0 = float to print|N/A|
+|PrintInt|1|Prints a integer|a0 = integer to print|N/A|
+|PrintFloat|2|Prints a floating point number|fa0 = float to print|N/A|
+|PrintDouble|3|Prints a double precision floating point number|fa0 = double to print|N/A|
 |PrintString|4|Prints a null-terminated string to the console|a0 = the address of the string|N/A|
-|ReadInt|5|Read an int from input console|N/A|a0 = the int|
-|ReadFloat|6|Read a float from input console|N/A|fa0 = the float|
+|ReadInt|5|Reads an int from input console|N/A|a0 = the int|
+|ReadFloat|6|Reads a floating point number from input console|N/A|fa0 = the float|
+|ReadDouble|7|Reads a double precision floating point number from input console|N/A|fa0 = the double|
 |ReadString|8|Reads a string from the console|a0 = address of input buffer<br>a1 = maximum number of characters to read|N/A|
 |Sbrk|9|Allocate heap memory|a0 = amount of memory in bytes|a0 = address to the allocated block|
 |Exit|10|Exits the program with code 0|N/A|N/A|
 |PrintChar|11|Prints an ascii character|a0 = character to print (only lowest byte is considered)|N/A|
-|ReadChar|12|Read a character from input console|N/A|a0 = the character|
+|ReadChar|12|Reads a character from input console|N/A|a0 = the character|
 |GetCWD|17|Writes the path of the current working directory into a buffer|a0 = the buffer to write into <br>a1 = the length of the buffer|a0 = -1 if the path is longer than the buffer|
 |Time|30|Get the current time (milliseconds since 1 January 1970)|N/A|a0 = low order 32 bits<br>a0=high order 32 bits|
 |MidiOut|31|Outputs simulated MIDI tone to sound card (does not wait for sound to end).|See MIDI note below|N/A|
