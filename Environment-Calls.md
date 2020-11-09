@@ -43,7 +43,7 @@ All supported system calls are shown below.
 |InputDialogInt|51|N/A|N/A|N/A|
 |InputDialogFloat|52|N/A|N/A|N/A|
 |InputDialogString|54|Service to display a message to a user and request a string input|a0 = address of null-terminated string that is the message to user<br>a1 = address of input buffer<br>a2 = maximum number of characters to read|a1 contains status value.<br> 0: OK status. Buffer contains the input string.<br>-2: Cancel was chosen. No change to buffer.<br>-3: OK was chosen but no data had been input into field. No change to buffer.<br>-4: length of the input string exceeded the specified maximum. Buffer contains the maximum allowable input string plus a terminating null.|
-|MessageDialog|55|Service to display a message to user|a0 = address of null-terminated string that is the message to user <br>a1 = the type of the message to the user, which is one of:<br>1: error message <br>2: information message <br>3: warning message <br>4: question message <br>other: plain message|N/A|
+|MessageDialog|55|Service to display a message to user|a0 = address of null-terminated string that is the message to user <br>a1 = the type of the message to the user, which is one of:<br>0: error message <br>1: information message <br>2: warning message <br>3: question message <br>other: plain message|N/A|
 |MessageDialogInt|56|Service to display a message followed by a int to user|a0 = address of null-terminated string that is the message to user <br>a1 = the int to display|N/A|
 |Close|57|Close a file|a0 = the file descriptor to close|N/A|
 |MessageDialogFloat|58|Service to display a message followed by a float to user|a0 = address of null-terminated string that is the message to user <br>fa1 = the float to display|N/A|
