@@ -12,23 +12,22 @@ Note: all registers besides the output are guaranteed not to change.
 
 All supported system calls are shown below.
 
-
 | Name | Call Number (a7) | Description | Inputs | Outputs |
 |------|------------------|-------------|--------|---------|
-|PrintInt|1|Prints a integer|a0 = integer to print|N/A|
+|PrintInt|1|Prints an integer|a0 = integer to print|N/A|
 |PrintFloat|2|Prints a floating point number|fa0 = float to print|N/A|
 |PrintDouble|3|Prints a double precision floating point number|fa0 = double to print|N/A|
 |PrintString|4|Prints a null-terminated string to the console|a0 = the address of the string|N/A|
 |ReadInt|5|Reads an int from input console|N/A|a0 = the int|
-|ReadFloat|6|Reads a floating point number from input console|N/A|fa0 = the float|
-|ReadDouble|7|Reads a double precision floating point number from input console|N/A|fa0 = the double|
+|ReadFloat|6|Reads a float from input console|N/A|fa0 = the float|
+|ReadDouble|7|Reads a double from input console|N/A|fa0 = the double|
 |ReadString|8|Reads a string from the console|a0 = address of input buffer<br>a1 = maximum number of characters to read|N/A|
 |Sbrk|9|Allocate heap memory|a0 = amount of memory in bytes|a0 = address to the allocated block|
 |Exit|10|Exits the program with code 0|N/A|N/A|
 |PrintChar|11|Prints an ascii character|a0 = character to print (only lowest byte is considered)|N/A|
 |ReadChar|12|Reads a character from input console|N/A|a0 = the character|
 |GetCWD|17|Writes the path of the current working directory into a buffer|a0 = the buffer to write into <br>a1 = the length of the buffer|a0 = -1 if the path is longer than the buffer|
-|Time|30|Get the current time (milliseconds since 1 January 1970)|N/A|a0 = low order 32 bits<br>a0=high order 32 bits|
+|Time|30|Get the current time (milliseconds since 1 January 1970)|N/A|a0 = low order 32 bits<br>a1=high order 32 bits|
 |MidiOut|31|Outputs simulated MIDI tone to sound card (does not wait for sound to end).|See MIDI note below|N/A|
 |Sleep|32|Set the current thread to sleep for a time (not precise)|a0 = time to sleep in milliseconds|N/A|
 |MidiOutSync|33|Outputs simulated MIDI tone to sound card, then waits until the sound finishes playing.|See MIDI note below|N/A|
@@ -39,19 +38,22 @@ All supported system calls are shown below.
 |RandInt|41|Get a random integer|a0 = index of pseudorandom number generator|a0 = random integer|
 |RandIntRange|42|Get a random bounded integer|a0 = index of pseudorandom number generator<br>a1 = upper bound for random number|a0 = uniformly selectect from [0,bound]|
 |RandFloat|43|Get a random float|a0 = index of pseudorandom number generator|fa0 = uniformly randomly selected from from [0,1]|
+|RandDouble|44|Get a random double from the range 0.0-1.0|a0 = index of pseudorandom number generator|fa0 = the next pseudorandom|
 |ConfirmDialog|50|Service to display a message to user|a0 = address of null-terminated string that is the message to user|a0 = Yes (0), No (1), or Cancel(2)|
 |InputDialogInt|51|N/A|N/A|N/A|
 |InputDialogFloat|52|N/A|N/A|N/A|
+|InputDialogDouble|53|N/A|N/A|N/A|
 |InputDialogString|54|Service to display a message to a user and request a string input|a0 = address of null-terminated string that is the message to user<br>a1 = address of input buffer<br>a2 = maximum number of characters to read (including the terminating null)|a1 contains status value.<br> 0: OK status. Buffer contains the input string.<br>-2: Cancel was chosen. No change to buffer.<br>-3: OK was chosen but no data had been input into field. No change to buffer.<br>-4: length of the input string exceeded the specified maximum. Buffer contains the maximum allowable input string terminated with null.|
 |MessageDialog|55|Service to display a message to user|a0 = address of null-terminated string that is the message to user <br>a1 = the type of the message to the user, which is one of:<br>0: error message <br>1: information message <br>2: warning message <br>3: question message <br>other: plain message|N/A|
 |MessageDialogInt|56|Service to display a message followed by a int to user|a0 = address of null-terminated string that is the message to user <br>a1 = the int to display|N/A|
 |Close|57|Close a file|a0 = the file descriptor to close|N/A|
-|MessageDialogFloat|58|Service to display a message followed by a float to user|a0 = address of null-terminated string that is the message to user <br>fa1 = the float to display|N/A|
+|MessageDialogDouble|58|Service to display message followed by a double|a0 = address of null-terminated string that is the message to user <br> fa0 = the double|N/A|
 |MessageDialogString|59|Service to display a message followed by a string to user|a0 = address of null-terminated string that is the message to user <br>a1 = address of the second string to display|N/A|
+|MessageDialogFloat|60|Service to display a message followed by a float to user|a0 = address of null-terminated string that is the message to user <br>fa1 = the float to display|N/A|
 |LSeek|62|Seek to a position in a file|a0 = the file descriptor <br> a1 = the offset for the base <br>a2 is the begining of the file (0), the current position (1), or the end of the file (2)}|a0 = the selected position from the beginning of the file or -1 is an error occurred|
 |Read|63|Read from a file descriptor into a buffer|a0 = the file descriptor <br>a1 = address of the buffer <br>a2 = maximum length to read|a0 = the length read or -1 if error|
 |Write|64|Write to a filedescriptor from a buffer|a0 = the file descriptor<br>a1 = the buffer address<br>a2 = the length to write|a0 = the number of charcters written|
-|Exit2|93|Exits the program with a code|a0 = the number to exit with (ignored in the gui)|N/A|
+|Exit2|93|Exits the program with a code|a0 = the number to exit with|N/A|
 |Open|1024|Opens a file from a path <br>Only supported flags (a1) are read-only (0), write-only (1) and write-append (9). write-only flag creates file if it does not exist, so it is technically write-create.  write-append will start writing at end of existing file.|a0 = Null terminated string for the path <br>a1 = flags|a0 = the file decriptor or -1 if an error occurred|
 
 ### Using MIDI output
