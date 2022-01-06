@@ -89,7 +89,7 @@ If there is an instruction from RV32imfd missing, that's a bug. Additionally, al
 |lw t1, -100(t2)|Set t1 to contents of effective memory word address|
 |mul t1,t2,t3|Multiplication: set t1 to the lower 32 bits of t2*t3|
 |mulh t1,t2,t3|Multiplication: set t1 to the upper 32 bits of t2*t3 using signed multiplication|
-|mulhsu t1,t2,t3|Multiplication: set t1 to the upper 32 bits of t2*t3 where t2 is signed and %t3 is unsigned|
+|mulhsu t1,t2,t3|Multiplication: set t1 to the upper 32 bits of t2*t3 where t2 is signed and t3 is unsigned|
 |mulhu t1,t2,t3|Multiplication: set t1 to the upper 32 bits of t2*t3 using unsigned multiplication|
 |or t1,t2,t3|Bitwise OR : Set t1 to bitwise OR of t2 and t3|
 |ori t1,t2,-100|Bitwise OR immediate : Set t1 to bitwise OR of t2 and sign-extended 12-bit immediate|
