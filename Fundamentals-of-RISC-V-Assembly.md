@@ -21,7 +21,7 @@ If you find yourself hopelessly confused which register you have assigned to do 
   li t1_dogs, 1
   li t2_mice, 100
 ```
-RARS will still understand the default names. Note there is currently no way to remove these definitions again.
+We'll explain the `.eqv` directive in greater detail below. RARS will still understand the default names. Note there is currently no way to remove these definitions again.
 
 
 ## Instructions
@@ -59,6 +59,20 @@ For example, `li t0, 10` can be translated into `addi t0, zero, 10`.
 Assembler directives are a way of telling the assembler what to put in the executable besides instructions. It allows you to set up memory for when your program starts running. All directives start with a `.` like `.data` or `.macro`.   
 
 I'll explain the most common ones, but a full list of the directives is available [here](Assembler-Directives).
+
+### Equivalents
+
+It is considered bad form to use actual numbers in the code, because any change to these "magic numbers" requires going through the program line-by-line to find them. Instead, we can use the `.eqv` directive to define human-readable constants at the beginning.
+
+```
+   .eqv N_CATS 10
+
+   li t0, N_CATS
+```
+
+Any change can now be handled in one place. 
+
+_Note: Other assemblers use `.equ` instead of `.eqv`._
 
 ### Text vs Data
 
