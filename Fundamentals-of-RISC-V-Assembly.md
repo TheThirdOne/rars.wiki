@@ -8,6 +8,22 @@ In RISC-V, we can only directly manipulate registers. If you want to modify some
 
 There are two ways to refer to each register: its proper name `x0`, `x1`, ..., `x31` and its [ABI](https://en.wikipedia.org/wiki/Application_binary_interface) name `zero`, `ra`, ..., `t6`. The ABI names refer to things like "return address" and "temporary 6". For more information about that, check out the [calling convention page](Calling-Convention). The only special register is `x0`/`zero`, which always has the value 0 and ignores being written to.
 
+In practice, you don't need to know about the proper names, you will be using the ABIs, and mostly the seven temporary registers `t0` to `t6`. 
+
+If you find yourself hopelessly confused which register you have assigned to do what, you do have the ability to use `.eqv` directive to rename them. It is best to keep the original name as part of the new one:
+
+```
+  .eqv t0_cats t0
+  .eqv t1_dogs t1
+  .eqv t2_mice t2
+
+  li t0_cats, 10
+  li t1_dogs, 1
+  li t2_mice, 100
+```
+RARS will still understand the default names. Note there is currently no way to remove these definitions again.
+
+
 ## Instructions
 
 All code that is executed in a RISC-V processor comes in the form of instructions. Things like adding/multiplying two numbers, loading a value from RAM into a register, and issuing a system call are instructions. There is no fundamental concept of a function, loop, or if statement; all of those concepts are made using instructions. 
