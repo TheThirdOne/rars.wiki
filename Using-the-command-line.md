@@ -26,6 +26,7 @@ Several of the options correspond to setting that can be used from the GUI. Thes
   - `p` : Project mode - assemble all files in the same directory as given file
   - `sm` :  start execution at statement with global label main, if defined
   - `smc` : Self Modifying Code - Program can write and branch to either text or data segment
+  - `rv64`: Enables 64 bit assembly mode
   - `pa` : enable program arguments, see explanation and examples below
 
 Many of the other options determine what information is logged when an `ebreak`  is executed or program execution stops. These include:
@@ -79,6 +80,7 @@ Usage:  Rars  [options] filename [additional filenames]
   se<n>  -- terminate RARS with integer exit code <n> if a simulation (run) error occurs.
      sm  -- start execution at statement with global label main, if defined
     smc  -- Self Modifying Code - Program can write and branch to either text or data segment
+    rv64 -- Enables 64 bit assembly and executables (Not fully compatible with rv32)
     <n>  -- where <n> is an integer maximum count of steps to simulate.
             If 0, negative or not specified, there is no maximum.
  x<reg>  -- where <reg> is number or name (e.g. 5, t3, f10) of register whose 
