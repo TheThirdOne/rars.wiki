@@ -8,7 +8,7 @@ If there is an instruction from RV32imfd missing, that's a bug. Additionally, al
 |addi t1,t2,-100|Addition immediate: set t1 to (t2 plus signed 12-bit immediate)|
 |and t1,t2,t3|Bitwise AND : Set t1 to bitwise AND of t2 and t3|
 |andi t1,t2,-100|Bitwise AND immediate : Set t1 to bitwise AND of t2 and sign-extended 12-bit immediate|
-|auipc t1,100000|Add upper immediate to pc: set t1 to (pc plus an upper 20-bit immediate)|
+|auipc t1,10000|Add upper immediate to pc: set t1 to (pc plus an upper 20-bit immediate)|
 |beq t1,t2,label|Branch if equal : Branch to statement at label's address if t1 and t2 are equal|
 |bge t1,t2,label|Branch if greater than or equal: Branch to statement at label's address if t1 is greater than or equal to t2|
 |bgeu t1,t2,label|Branch if greater than or equal to (unsigned): Branch to statement at label's address if t1 is greater than or equal to t2 (with an unsigned interpretation)|
@@ -85,7 +85,7 @@ If there is an instruction from RV32imfd missing, that's a bug. Additionally, al
 |lbu t1, -100(t2)|Set t1 to zero-extended 8-bit value from effective memory byte address|
 |lh t1, -100(t2)|Set t1 to sign-extended 16-bit value from effective memory halfword address|
 |lhu t1, -100(t2)|Set t1 to zero-extended 16-bit value from effective memory halfword address|
-|lui t1,100000|Load upper immediate: set t1 to 20-bit followed by 12 0s|
+|lui t1,10000|Load upper immediate: set t1 to 20-bit followed by 12 0s|
 |lw t1, -100(t2)|Set t1 to contents of effective memory word address|
 |mul t1,t2,t3|Multiplication: set t1 to the lower 32 bits of t2*t3|
 |mulh t1,t2,t3|Multiplication: set t1 to the upper 32 bits of t2*t3 using signed multiplication|
