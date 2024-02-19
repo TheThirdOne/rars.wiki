@@ -1,1 +1,1 @@
-hello world
+truly humble under god
