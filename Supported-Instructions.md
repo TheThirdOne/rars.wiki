@@ -1,6 +1,6 @@
 RARS supports all instruction in RV32imfd. Additionally it supports `uret` from extension n, and `wfi` from the privileged specification. rv64 mode instructions are not included here and instead have their own page [[Differences between 32 bit and 64 bit modes]]. Fence instructions do nothing as RARS doesn't have a cache.
 
-If there is an instruction from RV32imfd missing, that's a bug. Additionally, all psuedo-instructions listed in the spec should also be supported. 
+If there is an instruction from RV32imfd missing, that's a bug. Additionally, all pseudo-instructions listed in the spec should also be supported. 
 
 | Example Usage | Description |
 |---------------|-------------|
