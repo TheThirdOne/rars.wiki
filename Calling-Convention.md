@@ -37,7 +37,7 @@ So `jal ra, add_one` saves the current address into `ra`, and jumps to the `add_
 
 ## Register Names
 
-While registers can be used for pretty much anything, their is a standard on how to use them so code written by different people will work together. Table 18.2 from the RISC-V standard:
+While registers can be used for pretty much anything, there is a standard on how to use them so code written by different people will work together. Table 18.2 from the RISC-V standard:
 
 | Register | ABI name | Decription | Saver |
 |----------|----------|------------|-------|
