@@ -95,4 +95,19 @@ they are played louder or softer).
 
 MIDI Output was developed and documented by Otterbein student Tony Brock in July 2007.
 
+----
+a0 stores the value
+
+#1: copy into a0 → add a0, x1, x0
+
+Different service calls:
+
+1 = nums
+11 = chars
+4 = strings
+
+Then call: addi a7, x0, <call_num> (e.g., 1)
+
+ecall — issue the call
+
 
